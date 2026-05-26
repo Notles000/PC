@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projecto Cego — Apresentação</title>
+<style>
+/* ── Reset ────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black:   #000000;
+  --white:   #FFFFFF;
+  --grey1:   #AAAAAA;  /* light muted  */
+  --grey2:   #888888;  /* medium muted */
+  --grey3:   #555555;  /* dim text     */
+  --grey4:   #333333;  /* border / divider */
+  --grey5:   #1A1A1A;  /* card surface */
+  --grey6:   #111111;  /* deep surface */
+  --topbar:  rgba(0,0,0,0.91);
+  --W: 1280px;
+  --H: 720px;
+}
+
+html { background: #070707; }
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-weight: 300;
+  color: var(--white);
+  background: #070707;
+}
+
+/* ── Slide shell ──────────────────────────────────────────────────── */
+.slide {
+  width: var(--W);
+  height: var(--H);
+  background: var(--black);
+  margin: 28px auto;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 0 0 1px var(--grey4), 0 12px 48px rgba(0,0,0,0.8);
+  page-break-after: always;
+}
+
+/* Top bar — exactly like the app */
+.topbar {
+  width: 100%;
+  height: 52px;
+  background: var(--topbar);
+  border-bottom: 1px solid var(--grey4);
+  display: flex;
+  align-items: center;
+  padding: 0 28px;
+  flex-shrink: 0;
+  gap: 12px;
+  z-index: 10;
+}
+.topbar-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--white);
+  flex-shrink: 0;
+}
+.topbar-title {
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  font-weight: 300;
+  color: var(--white);
+  flex: 1;
+  text-transform: uppercase;
+}
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.slide-counter {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--grey3);
+}
+
+/* ── Content area ─────────────────────────────────────────────────── */
+.content {
+  flex: 1;
+  padding: 40px 60px 36px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Bottom hint bar — like the app's holdHint */
+.bottomhint {
+  height: 36px;
+  background: rgba(0,0,0,0.92);
+  border-top: 1px solid var(--grey4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.bottomhint span {
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  color: var(--grey4);
+  text-transform: uppercase;
+}
+
+/* ── Typography ───────────────────────────────────────────────────── */
+.label {
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  color: var(--grey3);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-size: 68px;
+  font-weight: 100;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--white);
+  line-height: 1.05;
+}
+
+h2 {
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--grey1);
+  border-bottom: 1px solid var(--grey4);
+  padding-bottom: 10px;
+  margin-bottom: 24px;
+}
+
+h3 {
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 12px;
+}
+
+h4 {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--grey1);
+  margin-bottom: 6px;
+}
+
+p { font-size: 16px; color: var(--grey1); line-height: 1.6; }
+
+strong { color: var(--white); font-weight: 500; }
+
+em { color: var(--grey2); font-style: italic; }
+
+/* ── Layout helpers ───────────────────────────────────────────────── */
+.cols { display: grid; gap: 40px; }
+.cols-2 { grid-template-columns: 1fr 1fr; }
+.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+/* ── Card ─────────────────────────────────────────────────────────── */
+.card {
+  background: var(--grey6);
+  border: 1px solid var(--grey4);
+  padding: 18px 22px;
+}
+.card-wl { border-left: 1px solid var(--white); }
+.card-gl { border-left: 1px solid var(--grey2); }
+
+/* ── Divider ──────────────────────────────────────────────────────── */
+.divider {
+  width: 32px;
+  height: 1px;
+  background: var(--grey4);
+  margin: 14px 0;
+}
+
+/* ── Lists ────────────────────────────────────────────────────────── */
+ul, ol {
+  padding-left: 1.2em;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+li { font-size: 15px; color: var(--grey1); line-height: 1.5; }
+li strong { color: var(--white); }
+
+/* ── Table ────────────────────────────────────────────────────────── */
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th {
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--grey3);
+  font-weight: 400;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--grey4);
+  text-align: left;
+}
+td {
+  padding: 9px 14px;
+  border-bottom: 1px solid #1e1e1e;
+  color: var(--grey1);
+  font-size: 14px;
+}
+tr:last-child td { border-bottom: none; }
+
+/* ── Code ─────────────────────────────────────────────────────────── */
+pre {
+  background: var(--grey6);
+  border: 1px solid var(--grey4);
+  padding: 16px 18px;
+  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--grey1);
+  white-space: pre;
+  overflow: hidden;
+}
+code {
+  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+  font-size: 0.85em;
+  background: var(--grey5);
+  border: 1px solid var(--grey4);
+  padding: 1px 5px;
+  color: var(--grey1);
+}
+
+/* ── Blockquote ───────────────────────────────────────────────────── */
+blockquote {
+  border-left: 1px solid var(--white);
+  padding: 10px 18px;
+  font-size: 16px;
+  font-style: italic;
+  color: var(--grey1);
+  line-height: 1.55;
+}
+
+/* ── Pill ─────────────────────────────────────────────────────────── */
+.pill {
+  display: inline-block;
+  border: 1px solid var(--grey4);
+  color: var(--grey2);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  font-weight: 400;
+}
+
+/* ── Big stat ─────────────────────────────────────────────────────── */
+.stat-num {
+  font-size: 64px;
+  font-weight: 100;
+  color: var(--white);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.stat-label {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--grey3);
+  text-transform: uppercase;
+  margin-top: 6px;
+}
+
+/* ── Flow diagram ─────────────────────────────────────────────────── */
+.flow { display: flex; flex-direction: column; align-items: center; gap: 0; }
+.flow-step {
+  border: 1px solid var(--grey4);
+  padding: 9px 32px;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--grey1);
+  text-align: center;
+  min-width: 280px;
+  background: var(--grey6);
+}
+.flow-step.hi { border-color: var(--white); color: var(--white); }
+.flow-arrow { color: var(--grey4); font-size: 18px; line-height: 1.4; }
+
+/* ── SVG icon wrapper ─────────────────────────────────────────────── */
+.icon { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.icon svg { display: block; }
+
+/* ── Cover layout ─────────────────────────────────────────────────── */
+.cover-inner {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 40px 60px;
+  gap: 40px;
+}
+
+/* ── Final slide ──────────────────────────────────────────────────── */
+.final-inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+/* ── Print ────────────────────────────────────────────────────────── */
+@media print {
+  html { background: black; }
+  .slide {
+    margin: 0;
+    box-shadow: none;
+    width: 100vw;
+    height: 100vh;
+    page-break-after: always;
+  }
+}
+@page { size: 1280px 720px landscape; margin: 0; }
+
+/* ── Tier badge ───────────────────────────────────────────────────── */
+.tier-badge {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--grey3);
+  border: 1px solid var(--grey4);
+  padding: 2px 8px;
+}
+
+/* ── Architecture box ─────────────────────────────────────────────── */
+.arch-box {
+  border: 1px solid var(--grey4);
+  padding: 14px 18px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--grey2);
+  text-align: center;
+}
+.arch-box.top { border-color: var(--white); color: var(--white); }
+.arch-box.mid { border-color: var(--grey3); }
+.arch-grid {
+  display: grid;
+  gap: 1px;
+  background: var(--grey4);
+  border: 1px solid var(--grey4);
+}
+.arch-span { grid-column: 1 / -1; }
+</style>
+</head>
+<body>
+
+<!-- SVG DEFS — reusable icons ─────────────────────────────────────────── -->
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- App logo: eye with diagonal cross -->
+    <symbol id="ico-logo" viewBox="0 0 100 100">
+      <path stroke="#FFF" stroke-width="3.5" fill="none" d="M10,50 Q50,10 90,50 Q50,90 10,50 Z"/>
+      <circle cx="50" cy="50" r="10" fill="#FFF"/>
+      <line x1="22" y1="22" x2="78" y2="78" stroke="#FFF" stroke-width="3.5" stroke-linecap="round"/>
+    </symbol>
+    <!-- Microphone -->
+    <symbol id="ico-mic" viewBox="0 0 24 24">
+      <path fill="#FFF" d="M12,14c1.66,0 3,-1.34 3,-3V5c0,-1.66 -1.34,-3 -3,-3S9,3.34 9,5v6c0,1.66 1.34,3 3,3zm5.3,-3c0,3 -2.54,5.1 -5.3,5.1S6.7,14 6.7,11H5c0,3.41 2.72,6.23 6,6.72V21h2v-3.28c3.28,-0.48 6,-3.3 6,-6.72h-1.7z"/>
+    </symbol>
+    <!-- Camera -->
+    <symbol id="ico-camera" viewBox="0 0 24 24">
+      <path fill="#FFF" d="M9,2L7.17,4H4C2.9,4 2,4.9 2,6v12c0,1.1 0.9,2 2,2h16c1.1,0 2,-0.9 2,-2V6c0,-1.1 -0.9,-2 -2,-2h-3.17L15,2H9zm3,15c-2.76,0 -5,-2.24 -5,-5s2.24,-5 5,-5 5,2.24 5,5 -2.24,5 -5,5zm0,-8c-1.65,0 -3,1.35 -3,3s1.35,3 3,3 3,-1.35 3,-3 -1.35,-3 -3,-3z"/>
+    </symbol>
+    <!-- Speaker / TTS -->
+    <symbol id="ico-speaker" viewBox="0 0 24 24">
+      <path fill="#FFF" d="M3,9v6h4l5,5V4L7,9H3zm13.5,3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14,3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+    </symbol>
+    <!-- Navigation arrow -->
+    <symbol id="ico-nav" viewBox="0 0 24 24">
+      <path fill="#FFF" d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71z"/>
+    </symbol>
+    <!-- Phone / Android -->
+    <symbol id="ico-phone" viewBox="0 0 24 24">
+      <path fill="#FFF" d="M17,19H7V5h10M17,1H7C5.89,1 5,1.89 5,3v18c0,1.1 0.89,2 2,2h10c1.1,0 2,-0.9 2,-2V3C19,1.89 18.1,1 17,1z"/>
+    </symbol>
+    <!-- AI / brain (sparkle) -->
+    <symbol id="ico-ai" viewBox="0 0 24 24">
+      <path fill="#FFF" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/>
+    </symbol>
+    <!-- Layers -->
+    <symbol id="ico-layers" viewBox="0 0 24 24">
+      <path fill="#FFF" d="M11.99 18.54l-7.37-5.73L3 14.07l9 7 9-7-1.63-1.27-7.38 5.74zM12 16l7.36-5.73L21 9l-9-7-9 7 1.63 1.27L12 16z"/>
+    </symbol>
+    <!-- People / accessibility -->
+    <symbol id="ico-people" viewBox="0 0 24 24">
+      <path fill="#FFF" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+    </symbol>
+    <!-- Stack / code -->
+    <symbol id="ico-code" viewBox="0 0 24 24">
+      <path fill="#FFF" d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/>
+    </symbol>
+    <!-- Chat bubble -->
+    <symbol id="ico-chat" viewBox="0 0 24 24">
+      <path fill="#FFF" d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
+    </symbol>
+    <!-- Warning / challenge -->
+    <symbol id="ico-warn" viewBox="0 0 24 24">
+      <path fill="#FFF" d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/>
+    </symbol>
+    <!-- Future / rocket -->
+    <symbol id="ico-rocket" viewBox="0 0 24 24">
+      <path fill="#FFF" d="M9.19 6.35c-2.04 2.29-3.44 5.58-3.57 5.89L2 10l4.05-4.05c.47-.47 1.15-.68 1.81-.55l1.33.95zM10 15l-1-1-3 3 1 1 3-3zm8.65-8.81c.13.66-.08 1.34-.55 1.81L14.05 12 12 9.38c.31-.13 3.6-1.53 5.89-3.57l.76.38zM12 17.94c-.31.13-3.6 1.53-5.89 3.57L3.5 19l4.44-4.44L12 15.94V17.94zm2-2.94l-2-2-4 4 2 2 4-4z"/>
+    </symbol>
+    <!-- Impact / globe -->
+    <symbol id="ico-globe" viewBox="0 0 24 24">
+      <path fill="#FFF" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+    </symbol>
+    <!-- Check / conclusion -->
+    <symbol id="ico-check" viewBox="0 0 24 24">
+      <path fill="#FFF" d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+    </symbol>
+  </defs>
+</svg>
+
+
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<!-- SLIDE 1 — CAPA                                                        -->
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="topbar">
+    <div class="topbar-dot"></div>
+    <span class="topbar-title">Projecto Cego</span>
+    <div class="topbar-right">
+      <svg use="ico-logo" width="18" height="18" style="opacity:.4">
+        <use href="#ico-logo"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="cover-inner">
+    <!-- Left: logo + title -->
+    <div style="display:flex;flex-direction:column;gap:0;flex:1;">
+      <svg width="72" height="72" style="margin-bottom:32px;opacity:1;">
+        <use href="#ico-logo"/>
+      </svg>
+      <h1 style="letter-spacing:0.3em;line-height:1.1;">PROJECTO<br>CEGO</h1>
+      <div class="divider" style="margin:18px 0;width:40px;background:#333;"></div>
+      <p style="font-size:11px;letter-spacing:0.5em;color:#555;text-transform:uppercase;">I · A</p>
+      <div style="margin-top:28px;display:flex;gap:8px;flex-wrap:wrap;">
+        <span class="pill">Android · Kotlin</span>
+        <span class="pill">MediaPipe</span>
+        <span class="pill">Gemini 2.5 Flash</span>
+        <span class="pill">pt-PT</span>
+      </div>
+      <p style="margin-top:20px;font-size:12px;letter-spacing:0.12em;color:#444;text-transform:uppercase;">Apresentação do Projeto · Abril de 2026</p>
+    </div>
+
+    <!-- Right: team + ripple visual -->
+    <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;width:340px;">
+      <!-- SVG ripple rings like the app -->
+      <svg width="260" height="260" viewBox="0 0 260 260" style="margin-bottom:24px;">
+        <!-- ring 3 -->
+        <circle cx="130" cy="130" r="118" stroke="#1a1a1a" stroke-width="1" fill="none"/>
+        <!-- ring 2 -->
+        <circle cx="130" cy="130" r="88" stroke="#222" stroke-width="1" fill="none"/>
+        <!-- ring 1 -->
+        <circle cx="130" cy="130" r="58" stroke="#333" stroke-width="1" fill="none"/>
+        <!-- center mic -->
+        <circle cx="130" cy="130" r="36" fill="#111" stroke="#444" stroke-width="1"/>
+        <svg x="106" y="106" width="48" height="48" viewBox="0 0 24 24">
+          <use href="#ico-mic"/>
+        </svg>
+      </svg>
+      <p style="font-size:9px;letter-spacing:0.25em;color:#333;text-transform:uppercase;">Pressione qualquer lugar para falar</p>
+
+      <div class="divider" style="margin:24px 0;background:#222;"></div>
+      <p style="font-size:10px;letter-spacing:0.2em;color:#333;text-transform:uppercase;margin-bottom:12px;">Criado por</p>
+      <p style="font-size:13px;color:#AAA;letter-spacing:0.05em;">Selton de Souza</p>
+      <p style="font-size:13px;color:#888;letter-spacing:0.05em;">Joel Santos</p>
+      <p style="font-size:13px;color:#888;letter-spacing:0.05em;">Mamadi Cassamá</p>
+      <p style="font-size:13px;color:#888;letter-spacing:0.05em;">Mariana Moreira</p>
+    </div>
+  </div>
+
+  <div class="bottomhint"><span>1 / 15</span></div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<!-- SLIDE 2 — PROBLEMA                                                    -->
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="topbar">
+    <div class="topbar-dot" style="background:var(--grey4);"></div>
+    <span class="topbar-title">Projecto Cego &nbsp;·&nbsp; O Problema</span>
+    <div class="topbar-right">
+      <svg width="18" height="18" style="opacity:.3"><use href="#ico-logo"/></svg>
+    </div>
+  </div>
+
+  <div class="content">
+    <h2>
+      <svg width="14" height="14" style="vertical-align:middle;margin-right:8px;opacity:.6"><use href="#ico-people"/></svg>
+      O Problema
+    </h2>
+
+    <div class="cols cols-2" style="flex:1;align-items:center;gap:48px;">
+      <div style="display:flex;flex-direction:column;gap:20px;">
+        <blockquote>
+          Pessoas com deficiência visual dependem de ferramentas limitadas para perceber o ambiente à sua volta.
+        </blockquote>
+        <div>
+          <p class="label">O que falta hoje</p>
+          <ul style="gap:12px;">
+            <li>Identificação de objetos em <strong>tempo real</strong></li>
+            <li>Respostas a perguntas sobre o ambiente</li>
+            <li>Navegação guiada até um objeto específico</li>
+            <li>Interface acessível — <strong>sem rato, sem ecrã</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;align-items:center;gap:0;">
+        <!-- Big SVG illustration -->
+        <svg width="200" height="200" viewBox="0 0 200 200" style="margin-bottom:24px;">
+          <!-- Outer circle -->
+          <circle cx="100" cy="100" r="96" stroke="#1e1e1e" stroke-width="1" fill="none"/>
+          <!-- The blind eye logo, large -->
+          <g transform="translate(40,40) scale(1.2)">
+            <path stroke="#FFF" stroke-width="2.5" fill="none" d="M10,50 Q50,10 90,50 Q50,90 10,50 Z"/>
+            <circle cx="50" cy="50" r="10" fill="#FFF"/>
+            <line x1="22" y1="22" x2="78" y2="78" stroke="#FFF" stroke-width="2.5" stroke-linecap="round"/>
+          </g>
+        </svg>
+        <div class="stat-num">285M</div>
+        <p class="stat-label">pessoas com deficiência visual</p>
+        <p style="font-size:10px;color:#333;letter-spacing:0.1em;margin-top:4px;">(Organização Mundial de Saúde)</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottomhint"><span>2 / 15</span></div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<!-- SLIDE 3 — SOLUÇÃO                                                     -->
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="topbar">
+    <div class="topbar-dot"></div>
+    <span class="topbar-title">Projecto Cego &nbsp;·&nbsp; A Solução</span>
+    <div class="topbar-right">
+      <svg width="18" height="18" style="opacity:.3"><use href="#ico-logo"/></svg>
+    </div>
+  </div>
+
+  <div class="content">
+    <h2>
+      <svg width="14" height="14" style="vertical-align:middle;margin-right:8px;opacity:.6"><use href="#ico-phone"/></svg>
+      A Solução
+    </h2>
+
+    <div class="cols cols-2" style="flex:1;align-items:center;gap:48px;">
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <p style="font-size:18px;font-weight:200;color:#FFF;letter-spacing:0.04em;line-height:1.5;">
+          Uma aplicação Android que transforma<br>o telemóvel num <strong>assistente de visão inteligente</strong>.
+        </p>
+        <div class="divider"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="card card-wl" style="display:flex;flex-direction:column;gap:8px;">
+            <svg width="20" height="20"><use href="#ico-camera"/></svg>
+            <p class="label" style="margin:0;">"O que vejo?"</p>
+            <p style="font-size:13px;">Câmara → IA → resposta falada</p>
+          </div>
+          <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+            <svg width="20" height="20"><use href="#ico-nav"/></svg>
+            <p class="label" style="margin:0;">"Guia-me até..."</p>
+            <p style="font-size:13px;">Navegação direcional por voz</p>
+          </div>
+          <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+            <svg width="20" height="20"><use href="#ico-chat"/></svg>
+            <p class="label" style="margin:0;">"Que horas são?"</p>
+            <p style="font-size:13px;">IA conversa em português</p>
+          </div>
+          <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+            <svg width="20" height="20"><use href="#ico-speaker"/></svg>
+            <p class="label" style="margin:0;">Resposta automática</p>
+            <p style="font-size:13px;">Voz clara em pt-PT / pt-BR</p>
+          </div>
+        </div>
+        <p style="font-size:11px;letter-spacing:0.14em;color:#444;text-transform:uppercase;margin-top:4px;">Ativação: pressionar → falar → soltar</p>
+      </div>
+
+      <!-- Phone mock -->
+      <div style="display:flex;justify-content:center;">
+        <svg width="200" height="340" viewBox="0 0 200 340">
+          <!-- Phone body -->
+          <rect x="10" y="4" width="180" height="332" rx="22" ry="22" fill="#0a0a0a" stroke="#333" stroke-width="1.5"/>
+          <!-- Screen area -->
+          <rect x="18" y="36" width="164" height="264" fill="#111" stroke="#1e1e1e" stroke-width="1"/>
+          <!-- Top notch / camera -->
+          <circle cx="100" cy="20" r="5" fill="#1e1e1e" stroke="#333" stroke-width="1"/>
+          <!-- Camera preview indication -->
+          <rect x="26" y="44" width="148" height="148" fill="#0d0d0d"/>
+          <!-- Camera icon in preview -->
+          <svg x="76" y="76" width="48" height="48" viewBox="0 0 24 24"><use href="#ico-camera"/></svg>
+          <!-- Bottom status bar sim -->
+          <rect x="18" y="220" width="164" height="72" fill="#0a0a0a" stroke="#1e1e1e" stroke-width="1"/>
+          <!-- Status dot green -->
+          <circle cx="30" cy="232" r="4" fill="#FFF"/>
+          <!-- Text lines -->
+          <rect x="40" y="229" width="60" height="6" rx="2" fill="#333"/>
+          <rect x="26" y="248" width="148" height="5" rx="2" fill="#222"/>
+          <rect x="50" y="258" width="100" height="4" rx="2" fill="#1a1a1a"/>
+          <!-- Hold hint -->
+          <rect x="36" y="278" width="128" height="3" rx="1" fill="#1a1a1a"/>
+          <!-- Home indicator -->
+          <rect x="78" y="314" width="44" height="3" rx="1.5" fill="#333"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottomhint"><span>3 / 15</span></div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<!-- SLIDE 4 — COMO FUNCIONA                                               -->
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="topbar">
+    <div class="topbar-dot"></div>
+    <span class="topbar-title">Projecto Cego &nbsp;·&nbsp; Como Funciona</span>
+    <div class="topbar-right">
+      <svg width="18" height="18" style="opacity:.3"><use href="#ico-logo"/></svg>
+    </div>
+  </div>
+
+  <div class="content">
+    <h2>Como Funciona — Visão Geral</h2>
+
+    <div class="cols cols-2" style="flex:1;align-items:center;gap:60px;">
+
+      <!-- Flow diagram -->
+      <div class="flow">
+        <div class="flow-step hi" style="display:flex;align-items:center;gap:10px;justify-content:center;">
+          <svg width="16" height="16"><use href="#ico-phone"/></svg>
+          Utilizador prime o ecrã
+        </div>
+        <div class="flow-arrow">│</div>
+        <div class="flow-step" style="display:flex;align-items:center;gap:10px;justify-content:center;">
+          <svg width="16" height="16"><use href="#ico-mic"/></svg>
+          Fala um comando em voz
+        </div>
+        <div class="flow-arrow">│</div>
+        <div class="flow-step hi" style="display:flex;align-items:center;gap:10px;justify-content:center;">
+          <svg width="16" height="16"><use href="#ico-mic"/></svg>
+          Reconhecimento de Voz · pt-PT
+        </div>
+        <div class="flow-arrow">│</div>
+        <div class="flow-step hi" style="display:flex;align-items:center;gap:10px;justify-content:center;">
+          <svg width="16" height="16"><use href="#ico-ai"/></svg>
+          Gemini 2.5 Flash + câmara
+        </div>
+        <div class="flow-arrow">│</div>
+        <div class="flow-step" style="display:flex;align-items:center;gap:10px;justify-content:center;">
+          <svg width="16" height="16"><use href="#ico-speaker"/></svg>
+          Resposta em voz alta · pt-PT
+        </div>
+      </div>
+
+      <!-- Right details -->
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="card card-wl" style="display:flex;align-items:flex-start;gap:14px;">
+          <svg width="24" height="24" style="flex-shrink:0;margin-top:2px;"><use href="#ico-phone"/></svg>
+          <div>
+            <p class="label" style="margin-bottom:4px;">Pressionar</p>
+            <p style="font-size:14px;">Inicia gravação + animação de anéis ripple</p>
+          </div>
+        </div>
+        <div class="card" style="display:flex;align-items:flex-start;gap:14px;">
+          <svg width="24" height="24" style="flex-shrink:0;margin-top:2px;"><use href="#ico-mic"/></svg>
+          <div>
+            <p class="label" style="margin-bottom:4px;">Soltar</p>
+            <p style="font-size:14px;">Envia áudio para reconhecimento de voz</p>
+          </div>
+        </div>
+        <div class="card" style="display:flex;align-items:flex-start;gap:14px;">
+          <svg width="24" height="24" style="flex-shrink:0;margin-top:2px;"><use href="#ico-ai"/></svg>
+          <div>
+            <p class="label" style="margin-bottom:4px;">Processamento IA</p>
+            <p style="font-size:14px;">Câmara + objetos detetados → resposta contextual</p>
+          </div>
+        </div>
+        <div class="card" style="display:flex;align-items:flex-start;gap:14px;">
+          <svg width="24" height="24" style="flex-shrink:0;margin-top:2px;"><use href="#ico-speaker"/></svg>
+          <div>
+            <p class="label" style="margin-bottom:4px;">Resposta automática</p>
+            <p style="font-size:14px;">Texto visível no ecrã + voz em português</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="bottomhint"><span>4 / 15</span></div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<!-- SLIDE 5 — ARQUITETURA                                                 -->
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="topbar">
+    <div class="topbar-dot"></div>
+    <span class="topbar-title">Projecto Cego &nbsp;·&nbsp; Arquitetura</span>
+    <div class="topbar-right">
+      <svg width="18" height="18" style="opacity:.3"><use href="#ico-logo"/></svg>
+    </div>
+  </div>
+
+  <div class="content">
+    <h2>
+      <svg width="14" height="14" style="vertical-align:middle;margin-right:8px;opacity:.6"><use href="#ico-layers"/></svg>
+      Arquitetura — 5 Componentes
+    </h2>
+
+    <div class="cols cols-2" style="flex:1;align-items:center;gap:48px;">
+
+      <!-- Architecture diagram SVG -->
+      <svg viewBox="0 0 380 260" style="flex:1;max-width:420px;" xmlns="http://www.w3.org/2000/svg">
+        <!-- MainActivity top block -->
+        <rect x="10" y="10" width="360" height="52" fill="#111" stroke="#FFF" stroke-width="0.8"/>
+        <text x="190" y="31" text-anchor="middle" fill="#FFF" font-size="11" font-family="sans-serif" letter-spacing="2" text-transform="uppercase">MAINACTIVITY</text>
+        <text x="190" y="48" text-anchor="middle" fill="#555" font-size="9" font-family="sans-serif" letter-spacing="1">Coordena UI · Touch · Ciclo de vida</text>
+
+        <!-- VisionPipeline left -->
+        <rect x="10" y="74" width="174" height="76" fill="#0d0d0d" stroke="#444" stroke-width="0.8"/>
+        <svg x="18" y="82" width="16" height="16" viewBox="0 0 24 24"><use href="#ico-camera"/></svg>
+        <text x="40" y="94" fill="#AAA" font-size="10" font-family="sans-serif" letter-spacing="1.5">VISIONPIPELINE</text>
+        <text x="18" y="110" fill="#555" font-size="9" font-family="sans-serif">CameraX · MediaPipe</text>
+        <text x="18" y="124" fill="#555" font-size="9" font-family="sans-serif">EfficientDet-Lite0</text>
+        <text x="18" y="138" fill="#555" font-size="9" font-family="sans-serif">640×480 · 800ms</text>
+
+        <!-- GemmaController right -->
+        <rect x="196" y="74" width="174" height="76" fill="#0d0d0d" stroke="#444" stroke-width="0.8"/>
+        <svg x="204" y="82" width="16" height="16" viewBox="0 0 24 24"><use href="#ico-ai"/></svg>
+        <text x="226" y="94" fill="#AAA" font-size="10" font-family="sans-serif" letter-spacing="1.5">GEMMACONTROLLER</text>
+        <text x="204" y="110" fill="#555" font-size="9" font-family="sans-serif">OpenRouter API</text>
+        <text x="204" y="124" fill="#555" font-size="9" font-family="sans-serif">Gemini 2.5 Flash</text>
+        <text x="204" y="138" fill="#555" font-size="9" font-family="sans-serif">Navegação · Histórico</text>
+
+        <!-- SpeechManager bottom-left -->
+        <rect x="10" y="162" width="174" height="62" fill="#0d0d0d" stroke="#333" stroke-width="0.8"/>
+        <svg x="18" y="170" width="14" height="14" viewBox="0 0 24 24"><use href="#ico-mic"/></svg>
+        <text x="38" y="181" fill="#777" font-size="10" font-family="sans-serif" letter-spacing="1.5">SPEECHMANAGER</text>
+        <text x="18" y="196" fill="#444" font-size="9" font-family="sans-serif">Android SpeechRecognizer</text>
+        <text x="18" y="210" fill="#444" font-size="9" font-family="sans-serif">pt-PT</text>
+
+        <!-- AudioGuide bottom-right -->
+        <rect x="196" y="162" width="174" height="62" fill="#0d0d0d" stroke="#333" stroke-width="0.8"/>
+        <svg x="204" y="170" width="14" height="14" viewBox="0 0 24 24"><use href="#ico-speaker"/></svg>
+        <text x="224" y="181" fill="#777" font-size="10" font-family="sans-serif" letter-spacing="1.5">AUDIOGUIDE</text>
+        <text x="204" y="196" fill="#444" font-size="9" font-family="sans-serif">Android TextToSpeech</text>
+        <text x="204" y="210" fill="#444" font-size="9" font-family="sans-serif">pt-PT / pt-BR</text>
+
+        <!-- DetectedObject bottom bar -->
+        <rect x="10" y="236" width="360" height="22" fill="#080808" stroke="#222" stroke-width="0.8"/>
+        <text x="190" y="251" text-anchor="middle" fill="#333" font-size="9" font-family="sans-serif" letter-spacing="2">DETECTEDOBJECT · Modelo de dados espaciais</text>
+
+        <!-- Connecting lines -->
+        <line x1="97" y1="62" x2="97" y2="74" stroke="#333" stroke-width="0.8" stroke-dasharray="3,3"/>
+        <line x1="283" y1="62" x2="283" y2="74" stroke="#333" stroke-width="0.8" stroke-dasharray="3,3"/>
+        <line x1="97" y1="150" x2="97" y2="162" stroke="#2a2a2a" stroke-width="0.8" stroke-dasharray="3,3"/>
+        <line x1="283" y1="150" x2="283" y2="162" stroke="#2a2a2a" stroke-width="0.8" stroke-dasharray="3,3"/>
+        <line x1="97" y1="224" x2="97" y2="236" stroke="#1e1e1e" stroke-width="0.8" stroke-dasharray="3,3"/>
+        <line x1="283" y1="224" x2="283" y2="236" stroke="#1e1e1e" stroke-width="0.8" stroke-dasharray="3,3"/>
+      </svg>
+
+      <!-- Right description -->
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;align-items:flex-start;gap:12px;">
+          <svg width="20" height="20" style="flex-shrink:0;margin-top:1px;"><use href="#ico-phone"/></svg>
+          <div>
+            <p style="font-size:13px;font-weight:500;color:#FFF;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:3px;">MainActivity</p>
+            <p style="font-size:13px;">Orquestra tudo — UI, toque, ciclo de vida</p>
+          </div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:12px;">
+          <svg width="20" height="20" style="flex-shrink:0;margin-top:1px;"><use href="#ico-camera"/></svg>
+          <div>
+            <p style="font-size:13px;font-weight:500;color:#FFF;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:3px;">VisionPipeline</p>
+            <p style="font-size:13px;">Câmara + deteção offline (sem rede necessária)</p>
+          </div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:12px;">
+          <svg width="20" height="20" style="flex-shrink:0;margin-top:1px;"><use href="#ico-ai"/></svg>
+          <div>
+            <p style="font-size:13px;font-weight:500;color:#FFF;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:3px;">GemmaController</p>
+            <p style="font-size:13px;">IA multimodal + modo de navegação</p>
+          </div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:12px;">
+          <svg width="20" height="20" style="flex-shrink:0;margin-top:1px;"><use href="#ico-mic"/></svg>
+          <div>
+            <p style="font-size:13px;font-weight:500;color:#FFF;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:3px;">Speech + Audio</p>
+            <p style="font-size:13px;">Entrada e saída de voz em português</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottomhint"><span>5 / 15</span></div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<!-- SLIDE 6 — DETEÇÃO DE OBJETOS                                          -->
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="topbar">
+    <div class="topbar-dot"></div>
+    <span class="topbar-title">Projecto Cego &nbsp;·&nbsp; Deteção de Objetos</span>
+    <div class="topbar-right">
+      <svg width="18" height="18" style="opacity:.3"><use href="#ico-logo"/></svg>
+    </div>
+  </div>
+
+  <div class="content">
+    <h2>
+      <svg width="14" height="14" style="vertical-align:middle;margin-right:8px;opacity:.6"><use href="#ico-camera"/></svg>
+      Deteção de Objetos — VisionPipeline
+    </h2>
+
+    <div class="cols cols-2" style="flex:1;gap:48px;align-items:center;">
+      <div style="display:flex;flex-direction:column;gap:18px;">
+        <div>
+          <p class="label">Modelo · Framework</p>
+          <p style="font-size:18px;font-weight:200;color:#FFF;margin-top:4px;">EfficientDet-Lite0 · TFLite</p>
+          <p style="font-size:13px;color:#555;margin-top:2px;">MediaPipe Tasks Vision 0.10.14</p>
+        </div>
+        <table>
+          <tr><th>Parâmetro</th><th>Valor</th></tr>
+          <tr><td>Confiança mínima</td><td><strong style="color:#FFF;">30 %</strong></td></tr>
+          <tr><td>Objetos por frame</td><td><strong style="color:#FFF;">até 8</strong></td></tr>
+          <tr><td>Intervalo de análise</td><td><strong style="color:#FFF;">800 ms</strong></td></tr>
+          <tr><td>Resolução</td><td><strong style="color:#FFF;">640 × 480 px</strong></td></tr>
+          <tr><td>Classes detetáveis</td><td><strong style="color:#FFF;">90 (COCO)</strong></td></tr>
+        </table>
+      </div>
+
+      <!-- Frame zones diagram -->
+      <div style="display:flex;flex-direction:column;align-items:center;gap:16px;">
+        <p class="label" style="text-align:center;">Zonas de posição e distância</p>
+        <svg width="280" height="200" viewBox="0 0 280 200">
+          <!-- Frame border -->
+          <rect x="10" y="10" width="260" height="180" fill="#0a0a0a" stroke="#333" stroke-width="1"/>
+          <!-- Zone dividers -->
+          <line x1="108" y1="10" x2="108" y2="190" stroke="#222" stroke-width="1" stroke-dasharray="4,4"/>
+          <line x1="172" y1="10" x2="172" y2="190" stroke="#222" stroke-width="1" stroke-dasharray="4,4"/>
+          <!-- Zone labels -->
+          <text x="59" y="104" text-anchor="middle" fill="#555" font-size="9" font-family="sans-serif" letter-spacing="1">ESQUERDA</text>
+          <text x="59" y="116" text-anchor="middle" fill="#444" font-size="8" font-family="sans-serif">&lt; 38 %</text>
+          <text x="140" y="104" text-anchor="middle" fill="#888" font-size="9" font-family="sans-serif" letter-spacing="1">EM FRENTE</text>
+          <text x="140" y="116" text-anchor="middle" fill="#555" font-size="8" font-family="sans-serif">38–62 %</text>
+          <text x="221" y="104" text-anchor="middle" fill="#555" font-size="9" font-family="sans-serif" letter-spacing="1">DIREITA</text>
+          <text x="221" y="116" text-anchor="middle" fill="#444" font-size="8" font-family="sans-serif">&gt; 62 %</text>
+          <!-- Concentric distance areas -->
+          <circle cx="140" cy="100" r="70" fill="none" stroke="#111" stroke-width="24" stroke-dasharray="2,2"/>
+          <circle cx="140" cy="100" r="44" fill="none" stroke="#1a1a1a" stroke-width="20"/>
+          <circle cx="140" cy="100" r="22" fill="#1e1e1e" stroke="#333" stroke-width="1"/>
+          <!-- Object dot -->
+          <circle cx="140" cy="100" r="5" fill="#FFF"/>
+          <!-- Distance labels -->
+          <text x="140" y="46" text-anchor="middle" fill="#2a2a2a" font-size="8" font-family="sans-serif">AO LONGE</text>
+          <text x="140" y="62" text-anchor="middle" fill="#333" font-size="8" font-family="sans-serif">À FRENTE</text>
+          <text x="140" y="78" text-anchor="middle" fill="#444" font-size="8" font-family="sans-serif">PERTO</text>
+          <text x="140" y="92" text-anchor="middle" fill="#555" font-size="7" font-family="sans-serif">MUITO</text>
+        </svg>
+        <div style="display:flex;gap:16px;">
+          <div style="text-align:center;">
+            <p style="font-size:9px;letter-spacing:0.14em;color:#333;text-transform:uppercase;">Área</p>
+            <p style="font-size:11px;color:#555;margin-top:2px;">&gt;25% muito perto</p>
+            <p style="font-size:11px;color:#444;">&gt;10% perto</p>
+            <p style="font-size:11px;color:#333;">&gt;3% à frente</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottomhint"><span>6 / 15</span></div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<!-- SLIDE 7 — INTELIGÊNCIA ARTIFICIAL                                     -->
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="topbar">
+    <div class="topbar-dot"></div>
+    <span class="topbar-title">Projecto Cego &nbsp;·&nbsp; Inteligência Artificial</span>
+    <div class="topbar-right">
+      <svg width="18" height="18" style="opacity:.3"><use href="#ico-logo"/></svg>
+    </div>
+  </div>
+
+  <div class="content">
+    <h2>
+      <svg width="14" height="14" style="vertical-align:middle;margin-right:8px;opacity:.6"><use href="#ico-layers"/></svg>
+      GemmaController — 3 Camadas de Qualidade
+    </h2>
+
+    <div style="flex:1;display:flex;flex-direction:column;gap:14px;justify-content:center;">
+
+      <!-- Tier 1 -->
+      <div class="card card-wl" style="display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px;padding:16px 22px;">
+        <svg width="28" height="28"><use href="#ico-camera"/></svg>
+        <div>
+          <p style="font-size:9px;letter-spacing:0.22em;color:#555;text-transform:uppercase;margin-bottom:4px;">Camada 1 — Melhor qualidade</p>
+          <p style="font-size:15px;color:#FFF;font-weight:400;">Frame da câmara → Base64 JPEG (640px · 75%) → <strong>Gemini 2.5 Flash</strong></p>
+          <p style="font-size:12px;color:#444;margin-top:3px;">Acesso à imagem real · Máximo contexto visual</p>
+        </div>
+        <span class="tier-badge">Tier 1</span>
+      </div>
+
+      <!-- Arrow -->
+      <div style="display:flex;align-items:center;gap:12px;padding:0 22px;">
+        <div style="flex:1;height:1px;background:#1a1a1a;"></div>
+        <span style="font-size:10px;color:#333;letter-spacing:0.1em;">FALLBACK SE FALHAR</span>
+        <div style="flex:1;height:1px;background:#1a1a1a;"></div>
+      </div>
+
+      <!-- Tier 2 -->
+      <div class="card" style="display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px;padding:16px 22px;">
+        <svg width="28" height="28"><use href="#ico-ai"/></svg>
+        <div>
+          <p style="font-size:9px;letter-spacing:0.22em;color:#444;text-transform:uppercase;margin-bottom:4px;">Camada 2 — Fallback online</p>
+          <p style="font-size:15px;color:#AAA;font-weight:400;">Lista de objetos detetados → <strong style="color:#FFF;">Gemini 2.5 Flash</strong> modo texto</p>
+          <p style="font-size:12px;color:#333;margin-top:3px;">Sem imagem real · Usa rótulos do EfficientDet</p>
+        </div>
+        <span class="tier-badge">Tier 2</span>
+      </div>
+
+      <!-- Arrow -->
+      <div style="display:flex;align-items:center;gap:12px;padding:0 22px;">
+        <div style="flex:1;height:1px;background:#1a1a1a;"></div>
+        <span style="font-size:10px;color:#333;letter-spacing:0.1em;">FALLBACK SE FALHAR</span>
+        <div style="flex:1;height:1px;background:#1a1a1a;"></div>
+      </div>
+
+      <!-- Tier 3 -->
+      <div class="card" style="display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px;padding:16px 22px;">
+        <svg width="28" height="28" style="opacity:.5"><use href="#ico-layers"/></svg>
+        <div>
+          <p style="font-size:9px;letter-spacing:0.22em;color:#333;text-transform:uppercase;margin-bottom:4px;">Camada 3 — Último recurso gratuito</p>
+          <p style="font-size:15px;color:#666;font-weight:400;"><strong style="color:#888;">Gemma 3 27B</strong> → <strong style="color:#888;">Gemma 3n E4B</strong> → <strong style="color:#888;">Llama 3.2 Vision</strong></p>
+          <p style="font-size:12px;color:#333;margin-top:3px;">Modelos gratuitos no OpenRouter · Degradação graciosa</p>
+        </div>
+        <span class="tier-badge">Tier 3</span>
+      </div>
+
+      <p style="font-size:11px;letter-spacing:0.12em;color:#333;text-transform:uppercase;text-align:center;margin-top:4px;">
+        Histórico de conversa · Últimas 6 trocas · Responde sempre em português
+      </p>
+    </div>
+  </div>
+
+  <div class="bottomhint"><span>7 / 15</span></div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<!-- SLIDE 8 — MODO DE NAVEGAÇÃO                                           -->
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="topbar">
+    <div class="topbar-dot"></div>
+    <span class="topbar-title">Projecto Cego &nbsp;·&nbsp; Navegação Guiada</span>
+    <div class="topbar-right">
+      <svg width="18" height="18" style="opacity:.3"><use href="#ico-logo"/></svg>
+    </div>
+  </div>
+
+  <div class="content">
+    <h2>
+      <svg width="14" height="14" style="vertical-align:middle;margin-right:8px;opacity:.6"><use href="#ico-nav"/></svg>
+      Modo de Navegação Guiada
+    </h2>
+
+    <div class="cols cols-2" style="flex:1;gap:48px;align-items:center;">
+
+      <div style="display:flex;flex-direction:column;gap:18px;">
+        <div>
+          <p class="label">Palavras de ativação</p>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
+            <span class="pill">guia-me até</span>
+            <span class="pill">leva-me até</span>
+            <span class="pill">encontra</span>
+            <span class="pill">navega até</span>
+            <span class="pill">vai para</span>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div>
+          <p class="label">Para parar</p>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
+            <span class="pill">para</span>
+            <span class="pill">cancela</span>
+            <span class="pill">cheguei</span>
+            <span class="pill">stop</span>
+          </div>
+        </div>
+        <div class="card card-gl" style="margin-top:4px;">
+          <p class="label" style="margin-bottom:6px;">A cada 3 segundos</p>
+          <p style="font-size:14px;color:#666;">Sistema verifica se o objeto-alvo está<br>visível e emite orientação direcional</p>
+        </div>
+      </div>
+
+      <!-- Navigation SVG diagram -->
+      <svg viewBox="0 0 320 280" style="max-width:340px;flex:1;" xmlns="http://www.w3.org/2000/svg">
+        <!-- Person at bottom -->
+        <circle cx="160" cy="240" r="14" fill="none" stroke="#444" stroke-width="1.5"/>
+        <line x1="160" y1="254" x2="160" y2="278" stroke="#333" stroke-width="1.5"/>
+        <line x1="148" y1="262" x2="172" y2="262" stroke="#333" stroke-width="1.5"/>
+        <!-- Target object at top -->
+        <rect x="130" y="20" width="60" height="36" fill="#111" stroke="#FFF" stroke-width="1"/>
+        <text x="160" y="42" text-anchor="middle" fill="#FFF" font-size="10" font-family="sans-serif" letter-spacing="1">DESTINO</text>
+        <!-- Distance rings around person -->
+        <circle cx="160" cy="240" r="50" fill="none" stroke="#1a1a1a" stroke-width="1" stroke-dasharray="4,4"/>
+        <circle cx="160" cy="240" r="90" fill="none" stroke="#151515" stroke-width="1" stroke-dasharray="4,4"/>
+        <!-- Arrow path from person to target -->
+        <line x1="160" y1="226" x2="160" y2="68" stroke="#333" stroke-width="1" stroke-dasharray="6,4" marker-end="url(#arr)"/>
+        <defs>
+          <marker id="arr" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+            <path d="M0,0 L0,8 L8,4 Z" fill="#555"/>
+          </marker>
+        </defs>
+        <!-- State labels on the path -->
+        <!-- Far -->
+        <rect x="170" y="180" width="130" height="22" fill="#0a0a0a" stroke="#1e1e1e" stroke-width="0.8"/>
+        <text x="176" y="195" fill="#333" font-size="9" font-family="sans-serif">área &lt;3% → ao longe</text>
+        <!-- Mid -->
+        <rect x="170" y="140" width="130" height="22" fill="#0d0d0d" stroke="#222" stroke-width="0.8"/>
+        <text x="176" y="155" fill="#555" font-size="9" font-family="sans-serif">área &gt;12% → perto, continue</text>
+        <!-- Close -->
+        <rect x="170" y="100" width="130" height="22" fill="#111" stroke="#333" stroke-width="0.8"/>
+        <text x="176" y="115" fill="#888" font-size="9" font-family="sans-serif">área &gt;30% → muito perto!</text>
+        <!-- Connector lines -->
+        <line x1="160" y1="218" x2="170" y2="191" stroke="#1a1a1a" stroke-width="0.8"/>
+        <line x1="160" y1="176" x2="170" y2="151" stroke="#1e1e1e" stroke-width="0.8"/>
+        <line x1="160" y1="136" x2="170" y2="111" stroke="#222" stroke-width="0.8"/>
+        <!-- Dir labels -->
+        <text x="104" y="184" text-anchor="middle" fill="#222" font-size="8" font-family="sans-serif">DIREITA</text>
+        <text x="76" y="152" text-anchor="middle" fill="#1e1e1e" font-size="8" font-family="sans-serif">EM FRENTE</text>
+        <text x="104" y="120" text-anchor="middle" fill="#2a2a2a" font-size="8" font-family="sans-serif">ESQUERDA</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="bottomhint"><span>8 / 15</span></div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<!-- SLIDE 9 — INTERFACE                                                   -->
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="topbar">
+    <div class="topbar-dot"></div>
+    <span class="topbar-title">Projecto Cego &nbsp;·&nbsp; Interface</span>
+    <div class="topbar-right">
+      <svg width="18" height="18" style="opacity:.3"><use href="#ico-logo"/></svg>
+    </div>
+  </div>
+
+  <div class="content">
+    <h2>
+      <svg width="14" height="14" style="vertical-align:middle;margin-right:8px;opacity:.6"><use href="#ico-phone"/></svg>
+      Interface — Simplicidade Máxima
+    </h2>
+
+    <div class="cols cols-2" style="flex:1;gap:48px;align-items:center;">
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <blockquote>Sem menus. Sem botões. Sem necessidade de ver o ecrã.</blockquote>
+        <ul style="gap:12px;">
+          <li><strong>Câmara</strong> em fundo completo — sempre visível</li>
+          <li><strong>Ripple rings</strong> — 3 anéis pulsantes durante escuta</li>
+          <li><strong>Status dot</strong> — branco (ativo) / cinza (erro)</li>
+          <li><strong>Top bar</strong> — idêntica à barra do app real</li>
+          <li><strong>Banner</strong> de navegação no topo ao navegar</li>
+          <li><strong>Ecrã sempre ligado</strong> durante uso</li>
+        </ul>
+        <div class="divider"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span class="pill">SplashActivity</span>
+          <span class="pill">MainActivity</span>
+          <span class="pill">Ripple Anim</span>
+          <span class="pill">FLAG_KEEP_SCREEN_ON</span>
+        </div>
+      </div>
+
+      <!-- App screen mockup fiel ao app real -->
+      <div style="display:flex;justify-content:center;">
+        <svg width="210" height="370" viewBox="0 0 210 370">
+          <!-- Phone body -->
+          <rect x="4" y="2" width="202" height="366" rx="24" fill="#040404" stroke="#2a2a2a" stroke-width="1.5"/>
+          <!-- Screen -->
+          <rect x="12" y="30" width="186" height="308" fill="#000"/>
+          <!-- Camera preview (dark) -->
+          <rect x="12" y="30" width="186" height="186" fill="#050505"/>
+          <!-- Camera preview grid lines -->
+          <line x1="74" y1="30" x2="74" y2="216" stroke="#0d0d0d" stroke-width="0.5"/>
+          <line x1="136" y1="30" x2="136" y2="216" stroke="#0d0d0d" stroke-width="0.5"/>
+          <line x1="12" y1="92" x2="198" y2="92" stroke="#0d0d0d" stroke-width="0.5"/>
+          <line x1="12" y1="154" x2="198" y2="154" stroke="#0d0d0d" stroke-width="0.5"/>
+          <!-- Camera icon in preview -->
+          <svg x="89" y="99" width="32" height="32" viewBox="0 0 24 24" opacity="0.08"><use href="#ico-camera"/></svg>
+          <!-- Top bar (replica) -->
+          <rect x="12" y="30" width="186" height="40" fill="rgba(0,0,0,0.91)"/>
+          <circle cx="26" cy="50" r="4" fill="#FFF"/>
+          <text x="36" y="54" fill="#FFF" font-size="7" font-family="sans-serif" letter-spacing="2">PROJECTO CEGO</text>
+          <svg x="178" y="40" width="16" height="16" viewBox="0 0 100 100" opacity="0.4">
+            <use href="#ico-logo"/>
+          </svg>
+          <!-- Ripple rings (faint) -->
+          <circle cx="105" cy="130" r="50" fill="none" stroke="#FFF" stroke-width="0.6" opacity="0.06"/>
+          <circle cx="105" cy="130" r="36" fill="none" stroke="#FFF" stroke-width="0.6" opacity="0.10"/>
+          <circle cx="105" cy="130" r="22" fill="none" stroke="#FFF" stroke-width="0.6" opacity="0.15"/>
+          <!-- Mic center -->
+          <circle cx="105" cy="130" r="13" fill="#111" stroke="#333" stroke-width="0.8"/>
+          <svg x="93" y="118" width="24" height="24" viewBox="0 0 24 24" opacity="0.9"><use href="#ico-mic"/></svg>
+          <!-- Bottom panel -->
+          <rect x="12" y="216" width="186" height="122" fill="rgba(0,0,0,0.92)"/>
+          <!-- Status text lines -->
+          <rect x="34" y="228" width="110" height="6" rx="2" fill="#222"/>
+          <rect x="46" y="240" width="86" height="5" rx="2" fill="#1a1a1a"/>
+          <!-- Hold hint -->
+          <rect x="24" y="316" width="162" height="3" rx="1" fill="#1c1c1c"/>
+          <!-- Home indicator -->
+          <rect x="80" y="350" width="50" height="3" rx="1.5" fill="#222"/>
+          <!-- Speaker icon small -->
+          <svg x="88" y="260" width="28" height="28" viewBox="0 0 24 24" opacity="0.2"><use href="#ico-speaker"/></svg>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottomhint"><span>9 / 15</span></div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<!-- SLIDE 10 — STACK TECNOLÓGICO                                          -->
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="topbar">
+    <div class="topbar-dot"></div>
+    <span class="topbar-title">Projecto Cego &nbsp;·&nbsp; Stack Tecnológico</span>
+    <div class="topbar-right">
+      <svg width="18" height="18" style="opacity:.3"><use href="#ico-logo"/></svg>
+    </div>
+  </div>
+
+  <div class="content">
+    <h2>
+      <svg width="14" height="14" style="vertical-align:middle;margin-right:8px;opacity:.6"><use href="#ico-code"/></svg>
+      Stack Tecnológico
+    </h2>
+
+    <div class="cols cols-2" style="flex:1;gap:48px;align-items:start;">
+      <table>
+        <tr><th>Camada</th><th>Tecnologia</th><th>Versão</th></tr>
+        <tr>
+          <td><svg width="12" height="12" style="vertical-align:middle;margin-right:6px;opacity:.7"><use href="#ico-code"/></svg>Linguagem</td>
+          <td><strong style="color:#FFF;">Kotlin</strong></td>
+          <td style="color:#444;">JVM 17</td>
+        </tr>
+        <tr>
+          <td><svg width="12" height="12" style="vertical-align:middle;margin-right:6px;opacity:.7"><use href="#ico-phone"/></svg>Plataforma</td>
+          <td><strong style="color:#FFF;">Android</strong></td>
+          <td style="color:#444;">SDK 29–35</td>
+        </tr>
+        <tr>
+          <td><svg width="12" height="12" style="vertical-align:middle;margin-right:6px;opacity:.7"><use href="#ico-camera"/></svg>Câmara</td>
+          <td><strong style="color:#FFF;">CameraX</strong></td>
+          <td style="color:#444;">1.3.4</td>
+        </tr>
+        <tr>
+          <td><svg width="12" height="12" style="vertical-align:middle;margin-right:6px;opacity:.7"><use href="#ico-camera"/></svg>Deteção</td>
+          <td><strong style="color:#FFF;">MediaPipe + EfficientDet-Lite0</strong></td>
+          <td style="color:#444;">0.10.14</td>
+        </tr>
+        <tr>
+          <td><svg width="12" height="12" style="vertical-align:middle;margin-right:6px;opacity:.7"><use href="#ico-ai"/></svg>IA multimodal</td>
+          <td><strong style="color:#FFF;">OpenRouter → Gemini 2.5 Flash</strong></td>
+          <td style="color:#444;">—</td>
+        </tr>
+        <tr>
+          <td><svg width="12" height="12" style="vertical-align:middle;margin-right:6px;opacity:.7"><use href="#ico-layers"/></svg>HTTP</td>
+          <td><strong style="color:#FFF;">OkHttp</strong></td>
+          <td style="color:#444;">4.12.0</td>
+        </tr>
+        <tr>
+          <td><svg width="12" height="12" style="vertical-align:middle;margin-right:6px;opacity:.7"><use href="#ico-layers"/></svg>Async</td>
+          <td><strong style="color:#FFF;">Kotlin Coroutines</strong></td>
+          <td style="color:#444;">1.8.0</td>
+        </tr>
+        <tr>
+          <td><svg width="12" height="12" style="vertical-align:middle;margin-right:6px;opacity:.7"><use href="#ico-speaker"/></svg>Voz saída</td>
+          <td><strong style="color:#FFF;">Android TextToSpeech</strong></td>
+          <td style="color:#444;">nativo</td>
+        </tr>
+        <tr>
+          <td><svg width="12" height="12" style="vertical-align:middle;margin-right:6px;opacity:.7"><use href="#ico-mic"/></svg>Voz entrada</td>
+          <td><strong style="color:#FFF;">Android SpeechRecognizer</strong></td>
+          <td style="color:#444;">nativo</td>
+        </tr>
+      </table>
+
+      <!-- Right: permission list -->
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div>
+          <p class="label">Permissões Android</p>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <svg width="14" height="14" style="opacity:.5"><use href="#ico-camera"/></svg>
+              <code style="font-size:12px;">CAMERA</code>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <svg width="14" height="14" style="opacity:.5"><use href="#ico-mic"/></svg>
+              <code style="font-size:12px;">RECORD_AUDIO</code>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <svg width="14" height="14" style="opacity:.5"><use href="#ico-globe"/></svg>
+              <code style="font-size:12px;">INTERNET</code>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <svg width="14" height="14" style="opacity:.5"><use href="#ico-layers"/></svg>
+              <code style="font-size:12px;">FOREGROUND_SERVICE</code>
+            </div>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div>
+          <p class="label">Suporte</p>
+          <p style="font-size:24px;font-weight:100;color:#FFF;margin-top:6px;">Android 10+</p>
+          <p style="font-size:12px;color:#444;margin-top:2px;">minSdk 29 · targetSdk 35</p>
+        </div>
+        <div>
+          <p class="label">Build</p>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
+            <span class="pill">Gradle 8.6</span>
+            <span class="pill">AGP latest</span>
+            <span class="pill">ViewBinding</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottomhint"><span>10 / 15</span></div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<!-- SLIDE 11 — DEMONSTRAÇÃO                                               -->
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="topbar">
+    <div class="topbar-dot"></div>
+    <span class="topbar-title">Projecto Cego &nbsp;·&nbsp; Cenários de Uso</span>
+    <div class="topbar-right">
+      <svg width="18" height="18" style="opacity:.3"><use href="#ico-logo"/></svg>
+    </div>
+  </div>
+
+  <div class="content">
+    <h2>
+      <svg width="14" height="14" style="vertical-align:middle;margin-right:8px;opacity:.6"><use href="#ico-chat"/></svg>
+      Cenários de Uso
+    </h2>
+
+    <div style="flex:1;display:flex;flex-direction:column;gap:16px;justify-content:center;">
+
+      <div class="card card-wl" style="display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;">
+        <svg width="24" height="24" style="margin-top:2px;"><use href="#ico-camera"/></svg>
+        <div>
+          <p style="font-size:9px;letter-spacing:0.2em;color:#444;text-transform:uppercase;margin-bottom:6px;">Cenário 1 — Identificação</p>
+          <p style="font-size:14px;color:#555;">Utilizador: <em>"O que está à minha frente?"</em></p>
+          <p style="font-size:14px;color:#AAA;margin-top:4px;">Sistema: <strong style="color:#FFF;">"Vejo uma mesa com um copo de água à sua direita e uma cadeira à esquerda."</strong></p>
+        </div>
+      </div>
+
+      <div class="card" style="display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;">
+        <svg width="24" height="24" style="margin-top:2px;"><use href="#ico-chat"/></svg>
+        <div>
+          <p style="font-size:9px;letter-spacing:0.2em;color:#333;text-transform:uppercase;margin-bottom:6px;">Cenário 2 — Pergunta geral</p>
+          <p style="font-size:14px;color:#444;">Utilizador: <em>"Que horas são?"</em></p>
+          <p style="font-size:14px;color:#888;margin-top:4px;">Sistema: <strong style="color:#AAA;">"São 14h32."</strong></p>
+        </div>
+      </div>
+
+      <div class="card card-gl" style="display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;">
+        <svg width="24" height="24" style="margin-top:2px;"><use href="#ico-nav"/></svg>
+        <div>
+          <p style="font-size:9px;letter-spacing:0.2em;color:#444;text-transform:uppercase;margin-bottom:6px;">Cenário 3 — Navegação guiada</p>
+          <p style="font-size:14px;color:#555;">Utilizador: <em>"Guia-me até ao sofá."</em></p>
+          <div style="display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin-top:6px;align-items:center;">
+            <span style="font-size:10px;color:#333;">[0s]</span>
+            <p style="font-size:13px;color:#AAA;"><strong style="color:#FFF;">"Sofá à sua direita — caminhe nessa direção."</strong></p>
+            <span style="font-size:10px;color:#333;">[3s]</span>
+            <p style="font-size:13px;color:#888;">"Sofá em frente e perto — continue."</p>
+            <span style="font-size:10px;color:#333;">[6s]</span>
+            <p style="font-size:13px;color:#666;">"Sofá mesmo à sua frente — estenda a mão com cuidado."</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottomhint"><span>11 / 15</span></div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<!-- SLIDE 12 — DESAFIOS                                                   -->
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="topbar">
+    <div class="topbar-dot" style="background:var(--grey3);"></div>
+    <span class="topbar-title">Projecto Cego &nbsp;·&nbsp; Desafios</span>
+    <div class="topbar-right">
+      <svg width="18" height="18" style="opacity:.3"><use href="#ico-logo"/></svg>
+    </div>
+  </div>
+
+  <div class="content">
+    <h2>
+      <svg width="14" height="14" style="vertical-align:middle;margin-right:8px;opacity:.6"><use href="#ico-warn"/></svg>
+      Desafios e Soluções
+    </h2>
+
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;">
+      <table>
+        <tr>
+          <th style="width:40%;"><svg width="11" height="11" style="vertical-align:middle;margin-right:6px;opacity:.5"><use href="#ico-warn"/></svg>Desafio</th>
+          <th><svg width="11" height="11" style="vertical-align:middle;margin-right:6px;opacity:.5"><use href="#ico-check"/></svg>Solução implementada</th>
+        </tr>
+        <tr>
+          <td>
+            <svg width="12" height="12" style="vertical-align:middle;margin-right:8px;opacity:.4"><use href="#ico-mic"/></svg>
+            SpeechRecognizer falha em vários dispositivos
+          </td>
+          <td><strong style="color:#FFF;">Recriar o objeto</strong> após cada sessão (sucesso ou erro)</td>
+        </tr>
+        <tr>
+          <td>
+            <svg width="12" height="12" style="vertical-align:middle;margin-right:8px;opacity:.4"><use href="#ico-camera"/></svg>
+            Latência das chamadas de visão
+          </td>
+          <td>Compressão JPEG 75 % + resize 640 px + flag <code>busy</code></td>
+        </tr>
+        <tr>
+          <td>
+            <svg width="12" height="12" style="vertical-align:middle;margin-right:8px;opacity:.4"><use href="#ico-speaker"/></svg>
+            Voz pt-PT indisponível em alguns dispositivos
+          </td>
+          <td><strong style="color:#FFF;">Fallback automático</strong> para pt-BR</td>
+        </tr>
+        <tr>
+          <td>
+            <svg width="12" height="12" style="vertical-align:middle;margin-right:8px;opacity:.4"><use href="#ico-nav"/></svg>
+            Objetos na fronteira das zonas direcionais
+          </td>
+          <td>Margens sobrepostas em <strong style="color:#FFF;">38 % e 62 %</strong> do frame</td>
+        </tr>
+        <tr>
+          <td>
+            <svg width="12" height="12" style="vertical-align:middle;margin-right:8px;opacity:.4"><use href="#ico-globe"/></svg>
+            Falha de rede ou API indisponível
+          </td>
+          <td><strong style="color:#FFF;">3 camadas de fallback</strong> + deteção local sempre ativa</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="bottomhint"><span>12 / 15</span></div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<!-- SLIDE 13 — LIMITAÇÕES E FUTURO                                        -->
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="topbar">
+    <div class="topbar-dot" style="background:var(--grey3);"></div>
+    <span class="topbar-title">Projecto Cego &nbsp;·&nbsp; Limitações e Futuro</span>
+    <div class="topbar-right">
+      <svg width="18" height="18" style="opacity:.3"><use href="#ico-logo"/></svg>
+    </div>
+  </div>
+
+  <div class="content">
+    <h2>
+      <svg width="14" height="14" style="vertical-align:middle;margin-right:8px;opacity:.6"><use href="#ico-rocket"/></svg>
+      Limitações e Trabalho Futuro
+    </h2>
+
+    <div class="cols cols-2" style="flex:1;gap:48px;align-items:start;padding-top:8px;">
+      <div>
+        <p class="label" style="margin-bottom:14px;">Limitações atuais</p>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;align-items:flex-start;gap:10px;">
+            <span style="color:#333;font-size:18px;line-height:1;flex-shrink:0;">—</span>
+            <p style="font-size:14px;">Requer internet para o melhor desempenho</p>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:10px;">
+            <span style="color:#333;font-size:18px;line-height:1;flex-shrink:0;">—</span>
+            <p style="font-size:14px;">Apenas 90 classes de objetos (COCO dataset)</p>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:10px;">
+            <span style="color:#333;font-size:18px;line-height:1;flex-shrink:0;">—</span>
+            <p style="font-size:14px;">Sem estimativa de profundidade real</p>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:10px;">
+            <span style="color:#333;font-size:18px;line-height:1;flex-shrink:0;">—</span>
+            <p style="font-size:14px;">Chave de API incorporada no código</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <p class="label" style="margin-bottom:14px;">Próximos passos</p>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;align-items:flex-start;gap:12px;">
+            <svg width="18" height="18" style="flex-shrink:0;margin-top:1px;opacity:.5"><use href="#ico-ai"/></svg>
+            <div>
+              <p style="font-size:13px;color:#FFF;font-weight:500;">IA offline</p>
+              <p style="font-size:12px;color:#444;">Modelos LLM no próprio dispositivo</p>
+            </div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:12px;">
+            <svg width="18" height="18" style="flex-shrink:0;margin-top:1px;opacity:.5"><use href="#ico-camera"/></svg>
+            <div>
+              <p style="font-size:13px;color:#FFF;font-weight:500;">Profundidade monocular</p>
+              <p style="font-size:12px;color:#444;">Estimar distâncias reais por câmara única</p>
+            </div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:12px;">
+            <svg width="18" height="18" style="flex-shrink:0;margin-top:1px;opacity:.5"><use href="#ico-phone"/></svg>
+            <div>
+              <p style="font-size:13px;color:#FFF;font-weight:500;">Háptica + TalkBack</p>
+              <p style="font-size:12px;color:#444;">Vibração de proximidade + leitor de ecrã Android</p>
+            </div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:12px;">
+            <svg width="18" height="18" style="flex-shrink:0;margin-top:1px;opacity:.5"><use href="#ico-mic"/></svg>
+            <div>
+              <p style="font-size:13px;color:#FFF;font-weight:500;">Escuta contínua</p>
+              <p style="font-size:12px;color:#444;">Sempre ativo, sem precisar premir o ecrã</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottomhint"><span>13 / 15</span></div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<!-- SLIDE 14 — IMPACTO                                                    -->
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="topbar">
+    <div class="topbar-dot"></div>
+    <span class="topbar-title">Projecto Cego &nbsp;·&nbsp; Impacto</span>
+    <div class="topbar-right">
+      <svg width="18" height="18" style="opacity:.3"><use href="#ico-logo"/></svg>
+    </div>
+  </div>
+
+  <div class="content">
+    <h2>
+      <svg width="14" height="14" style="vertical-align:middle;margin-right:8px;opacity:.6"><use href="#ico-globe"/></svg>
+      Impacto
+    </h2>
+
+    <div class="cols cols-2" style="flex:1;gap:48px;align-items:center;">
+      <div style="display:flex;flex-direction:column;gap:20px;">
+        <div style="display:flex;align-items:flex-end;gap:16px;">
+          <div>
+            <div class="stat-num">285<span style="font-size:32px;">M</span></div>
+            <p class="stat-label">pessoas com deficiência visual<br>(Organização Mundial de Saúde)</p>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <blockquote style="font-size:17px;">"Tecnologia acessível<br>não é um luxo — é um direito."</blockquote>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;align-items:flex-start;gap:12px;">
+          <svg width="20" height="20" style="flex-shrink:0;margin-top:2px;"><use href="#ico-phone"/></svg>
+          <p style="font-size:15px;">Apenas um <strong>telemóvel Android</strong> convencional — sem hardware dedicado</p>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:12px;">
+          <svg width="20" height="20" style="flex-shrink:0;margin-top:2px;"><use href="#ico-globe"/></svg>
+          <p style="font-size:15px;">Língua <strong>portuguesa</strong> — inclusão para utilizadores lusófonos em todo o mundo</p>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:12px;">
+          <svg width="20" height="20" style="flex-shrink:0;margin-top:2px;"><use href="#ico-layers"/></svg>
+          <p style="font-size:15px;">Funciona <strong>offline</strong> para deteção básica — sem internet obrigatória</p>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:12px;">
+          <svg width="20" height="20" style="flex-shrink:0;margin-top:2px;"><use href="#ico-check"/></svg>
+          <p style="font-size:15px;">Projeto académico com <strong>potencial de impacto real</strong> na autonomia de pessoas cegas</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottomhint"><span>14 / 15</span></div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<!-- SLIDE 15 — CONCLUSÃO                                                  -->
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="topbar">
+    <div class="topbar-dot"></div>
+    <span class="topbar-title">Projecto Cego &nbsp;·&nbsp; Conclusão</span>
+    <div class="topbar-right">
+      <svg width="18" height="18" style="opacity:.3"><use href="#ico-logo"/></svg>
+    </div>
+  </div>
+
+  <div class="content">
+    <h2>
+      <svg width="14" height="14" style="vertical-align:middle;margin-right:8px;opacity:.6"><use href="#ico-check"/></svg>
+      Conclusão
+    </h2>
+
+    <div class="cols cols-2" style="flex:1;gap:48px;align-items:center;">
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <p class="label">O que foi construído</p>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span style="font-size:11px;letter-spacing:0.1em;color:#333;min-width:20px;text-align:right;">01</span>
+            <div style="flex:1;height:1px;background:#1a1a1a;"></div>
+            <p style="font-size:14px;color:#AAA;">Deteção de objetos em tempo real <strong style="color:#FFF;">(offline)</strong></p>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span style="font-size:11px;letter-spacing:0.1em;color:#333;min-width:20px;text-align:right;">02</span>
+            <div style="flex:1;height:1px;background:#1a1a1a;"></div>
+            <p style="font-size:14px;color:#AAA;">Visão multimodal com <strong style="color:#FFF;">Gemini 2.5 Flash</strong></p>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span style="font-size:11px;letter-spacing:0.1em;color:#333;min-width:20px;text-align:right;">03</span>
+            <div style="flex:1;height:1px;background:#1a1a1a;"></div>
+            <p style="font-size:14px;color:#AAA;">Reconhecimento e síntese de voz <strong style="color:#FFF;">em português</strong></p>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span style="font-size:11px;letter-spacing:0.1em;color:#333;min-width:20px;text-align:right;">04</span>
+            <div style="flex:1;height:1px;background:#1a1a1a;"></div>
+            <p style="font-size:14px;color:#AAA;">Navegação guiada por objetos <strong style="color:#FFF;">em tempo real</strong></p>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span style="font-size:11px;letter-spacing:0.1em;color:#333;min-width:20px;text-align:right;">05</span>
+            <div style="flex:1;height:1px;background:#1a1a1a;"></div>
+            <p style="font-size:14px;color:#AAA;">Interface <strong style="color:#FFF;">100 % acessível</strong> por toque simples</p>
+          </div>
+        </div>
+        <div class="divider" style="margin-top:4px;"></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <span class="pill">Android 10+</span>
+          <span class="pill">Kotlin</span>
+          <span class="pill">MediaPipe</span>
+          <span class="pill">Gemini 2.5 Flash</span>
+          <span class="pill">pt-PT</span>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center;">
+        <svg width="100" height="100"><use href="#ico-logo"/></svg>
+        <p style="font-size:22px;font-weight:100;letter-spacing:0.28em;text-transform:uppercase;color:#FFF;">PROJECTO<br>CEGO</p>
+        <div class="divider" style="margin:0 auto;"></div>
+        <p style="font-size:11px;letter-spacing:0.5em;color:#333;text-transform:uppercase;">I · A</p>
+        <p style="font-size:13px;color:#555;margin-top:8px;line-height:1.6;">Um assistente de visão completo,<br>resiliente e acessível —<br>no bolso de qualquer pessoa.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottomhint"><span>15 / 15</span></div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<!-- SLIDE FINAL — PERGUNTAS                                               -->
+<!-- ══════════════════════════════════════════════════════════════════════ -->
+<section class="slide">
+  <div class="topbar">
+    <div class="topbar-dot"></div>
+    <span class="topbar-title">Projecto Cego</span>
+    <div class="topbar-right">
+      <svg width="18" height="18" style="opacity:.3"><use href="#ico-logo"/></svg>
+    </div>
+  </div>
+
+  <div class="final-inner">
+    <!-- Big ripple SVG animation for the last slide -->
+    <div style="position:relative;width:200px;height:200px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;">
+      <svg width="200" height="200" viewBox="0 0 200 200" style="position:absolute;top:0;left:0;">
+        <circle cx="100" cy="100" r="94" stroke="#111" stroke-width="1" fill="none"/>
+        <circle cx="100" cy="100" r="72" stroke="#161616" stroke-width="1" fill="none"/>
+        <circle cx="100" cy="100" r="50" stroke="#1e1e1e" stroke-width="1" fill="none"/>
+        <circle cx="100" cy="100" r="32" fill="#0d0d0d" stroke="#333" stroke-width="1"/>
+        <svg x="76" y="76" width="48" height="48" viewBox="0 0 24 24"><use href="#ico-mic"/></svg>
+      </svg>
+    </div>
+
+    <h1 style="letter-spacing:0.35em;">PERGUNTAS?</h1>
+    <div class="divider" style="margin:12px auto;background:#222;width:48px;"></div>
+    <p style="font-size:11px;letter-spacing:0.28em;color:#444;text-transform:uppercase;">Projecto Cego &nbsp;·&nbsp; com.blindassist.app</p>
+    <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+      <span class="pill">Android 10+</span>
+      <span class="pill">Kotlin · MediaPipe</span>
+      <span class="pill">Gemini 2.5 Flash</span>
+      <span class="pill">OpenRouter API</span>
+    </div>
+    <p style="font-size:11px;letter-spacing:0.18em;color:#2a2a2a;text-transform:uppercase;margin-top:24px;">Obrigado pela atenção.</p>
+  </div>
+</section>
+
+</body>
+</html>
